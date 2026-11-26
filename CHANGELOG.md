@@ -1,3 +1,14 @@
+## 2.0.0
+
+### Breaking Changes
+
+* Require Flutter 3.50.0 and Dart 3.14.0. Require Android API 24 and Java 17.
+
+### Added
+
+* Return a no-handler failure when Android cannot start the requested service.
+* Preserve explicit activity targets and expose chooser, resolution, intent URI, broadcast and service operations.
+
 ## 1.0.0
 
 Updated android_intent_plus plugin to 6.0.0 (Android 16KB page size support)

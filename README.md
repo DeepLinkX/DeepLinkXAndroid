@@ -2,6 +2,10 @@
 
 The Android implementation of `deeplink_x`.
 
+## Compatibility
+
+Version 2.0.0 supports DeeplinkX 2.0 and requires Flutter 3.50.0 and Dart 3.14.0. Launch URLs and installed packages, check package availability, and access Android activities, choosers, intent URIs, broadcasts and services through `DeeplinkX().androidIntents`. Android requires API 24 or later.
+
 ## Usage
 
 This package is **endorsed**, which means you can simply use `deeplink_x`
