@@ -40,7 +40,38 @@ class LauncherUtilAndroid extends LauncherUtilPlatform {
   final Platform? _platform;
 
   @override
-  Future<bool> isAppInstalledByPackageName(String packageName) async => _appCheck.isAppInstalled(packageName);
+  Future<bool> isAppInstalledByPackageName(String packageName) async {
+    try {
+      return await _appCheck.checkAvailability(packageName) != null;
+    } on PlatformException catch (error) {
+      if (error.code == '400' && error.message == 'App not found $packageName') {
+        return false;
+      }
+      rethrow;
+    }
+  }
+
+  @override
+  Future<bool> launchNativeUrl(Uri uri, {String? packageName}) async {
+    if (packageName == null || packageName.trim().isEmpty) {
+      return false;
+    }
+    try {
+      await launchIntent(
+        AndroidIntentOption(
+          action: 'android.intent.action.VIEW',
+          package: packageName,
+          data: uri.toString(),
+        ),
+      );
+      return true;
+    } on PlatformException catch (error) {
+      if (error.code == 'no_handler') {
+        return false;
+      }
+      rethrow;
+    }
+  }
 
   @override
   Future<bool> launchAppByPackageName(String packageName) async {

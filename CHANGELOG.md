@@ -1,3 +1,9 @@
+## 2.0.1
+
+### Fixed
+
+* Keep native HTTP and HTTPS launches inside the requested package. Distinguish missing applications and handlers from host errors.
+
 ## 2.0.0
 
 ### Breaking Changes

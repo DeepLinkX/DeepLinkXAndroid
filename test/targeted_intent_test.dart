@@ -46,6 +46,35 @@ void main() {
     });
   });
 
+  test('native web links retain the requested package without a browser retry', () async {
+    final messenger = TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger;
+    final calls = <MethodCall>[];
+    String? failure;
+    messenger.setMockMethodCallHandler(channel, (call) async {
+      calls.add(call);
+      if (failure != null) {
+        throw PlatformException(code: failure);
+      }
+      return null;
+    });
+    addTearDown(() => messenger.setMockMethodCallHandler(channel, null));
+    final launcher = LauncherUtilAndroid();
+    final uri = Uri.https('play.google.com', '/store/apps/details', {'id': 'example'});
+    expect(await launcher.launchNativeUrl(uri), isFalse);
+    expect(await launcher.launchNativeUrl(uri, packageName: ' '), isFalse);
+    expect(calls, isEmpty);
+    expect(await launcher.launchNativeUrl(uri, packageName: 'com.android.vending'), isTrue);
+    expect(calls.single.method, 'launch');
+    expect(calls.single.arguments, containsPair('package', 'com.android.vending'));
+    expect(calls.single.arguments, containsPair('data', uri.toString()));
+    expect(calls.single.arguments, containsPair('action', 'android.intent.action.VIEW'));
+    failure = 'no_handler';
+    expect(await launcher.launchNativeUrl(uri, packageName: 'maps'), isFalse);
+    failure = 'platform_error';
+    await expectLater(launcher.launchNativeUrl(uri, packageName: 'maps'), throwsA(isA<PlatformException>()));
+    expect(calls, hasLength(3));
+  });
+
   test('implicit intents delegate to the Android activity channel', () async {
     const intentChannel = MethodChannel('dev.fluttercommunity.plus/android_intent');
     final messenger = TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger;
