@@ -1,6 +1,6 @@
 name: Package checks
 
-on: [push, pull_request]
+on: [push, pull_request, workflow_dispatch]
 
 permissions:
   contents: read
@@ -22,3 +22,9 @@ jobs:
       - run: flutter test --coverage
       - name: Check Dart line coverage
         run: awk -F '[,:]' '/^DA:/ {lines++; if ($3 == 0) missed++} END {exit (lines == 0 || missed > 0)}' coverage/lcov.info
+      - name: Check pub points
+        run: |
+          dart pub global activate pana
+          dart pub global run pana --exit-code-threshold 0 .
+      - name: Validate package archive
+        run: flutter pub publish --dry-run
