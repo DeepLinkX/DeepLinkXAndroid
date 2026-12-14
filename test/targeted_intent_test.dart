@@ -2,7 +2,7 @@ import 'package:deeplink_x_android/deeplink_x_android.dart';
 import 'package:deeplink_x_platform_interface/deeplink_x_platform_interface.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:platform/platform.dart';
+import 'package:platform/testing.dart';
 
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
@@ -62,7 +62,9 @@ void main() {
     addTearDown(() => messenger.setMockMethodCallHandler(intentChannel, null));
 
     const options = AndroidIntentOption(action: 'action_view', data: 'geo:0,0');
-    final launcher = LauncherUtilAndroid(platform: FakePlatform(operatingSystem: 'android'));
+    final launcher = TestNativePlatform(operatingSystem: 'android').run(
+      () => LauncherUtilAndroid(platform: Platform.current),
+    );
     await launcher.launchIntent(options);
     await launcher.launchChooser(options, 'Open map');
     await launcher.sendBroadcast(options);

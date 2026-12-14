@@ -1,5 +1,5 @@
 name: deeplink_x_android
-description: "Android implementation of the deeplink_x plugin."
+description: "Android implementation of deeplink_x for Flutter. Opens installed apps, targeted intents, store listings and web links."
 version: 2.0.0
 
 repository: https://github.com/DeeplinkX/DeeplinkXAndroid
