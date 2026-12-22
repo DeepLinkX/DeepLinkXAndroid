@@ -1,3 +1,9 @@
+## 2.1.0
+
+### Added
+
+* Resolve the Android host application ID from the engine context.
+
 ## 2.0.1
 
 ### Fixed
