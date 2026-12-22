@@ -7,6 +7,17 @@ import 'package:platform/testing.dart';
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
   const channel = MethodChannel('io.github.deeplinkx/targeted_intents');
+  test('host lookup uses the engine channel without a target package', () async {
+    final messenger = TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger
+      ..setMockMethodCallHandler(channel, (call) async {
+        expect(call.method, 'currentApplicationId');
+        expect(call.arguments, isNull);
+        return 'org.example.app.debug';
+      });
+    addTearDown(() => messenger.setMockMethodCallHandler(channel, null));
+    expect(await LauncherUtilAndroid().currentApplicationId(), 'org.example.app.debug');
+  });
+
   test('explicit launch passes the original target and reports a missing handler', () async {
     final messenger = TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger;
     late MethodCall received;

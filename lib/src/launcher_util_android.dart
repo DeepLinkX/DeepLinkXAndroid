@@ -92,6 +92,9 @@ class LauncherUtilAndroid extends LauncherUtilPlatform {
     type: options.type,
   );
 
+  @override
+  Future<String?> currentApplicationId() => _channel.invokeMethod<String>('currentApplicationId');
+
   static const _channel = MethodChannel('io.github.deeplinkx/targeted_intents');
 
   @override

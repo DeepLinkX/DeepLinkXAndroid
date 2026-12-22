@@ -1,6 +1,6 @@
 name: deeplink_x_android
 description: "Android implementation of deeplink_x for Flutter. Opens installed apps, targeted intents, store listings and web links."
-version: 2.0.1
+version: 2.1.0
 
 repository: https://github.com/DeeplinkX/DeeplinkXAndroid
 
@@ -11,7 +11,7 @@ environment:
 dependencies:
   flutter:
     sdk: flutter
-  deeplink_x_platform_interface: ^0.1.2
+  deeplink_x_platform_interface: ^0.1.3
   url_launcher: ^6.3.3
   url_launcher_android: ^6.3.31
   android_intent_plus: ^6.1.0

@@ -15,10 +15,12 @@ import io.flutter.plugin.common.MethodChannel
 
 /** Launches targeted intents without widening their package after a failed resolution. */
 class StrictIntentPlugin : FlutterPlugin, ActivityAware, MethodChannel.MethodCallHandler {
+    private var applicationId: String? = null
     private var activity: Activity? = null
     private var channel: MethodChannel? = null
 
     override fun onAttachedToEngine(binding: FlutterPlugin.FlutterPluginBinding) {
+        applicationId = binding.applicationContext.packageName
         channel = MethodChannel(binding.binaryMessenger, "io.github.deeplinkx/targeted_intents")
         channel?.setMethodCallHandler(this)
     }
@@ -26,6 +28,7 @@ class StrictIntentPlugin : FlutterPlugin, ActivityAware, MethodChannel.MethodCal
     override fun onDetachedFromEngine(binding: FlutterPlugin.FlutterPluginBinding) {
         channel?.setMethodCallHandler(null)
         channel = null
+        applicationId = null
     }
 
     override fun onAttachedToActivity(binding: ActivityPluginBinding) { activity = binding.activity }
@@ -34,6 +37,10 @@ class StrictIntentPlugin : FlutterPlugin, ActivityAware, MethodChannel.MethodCal
     override fun onDetachedFromActivityForConfigChanges() = onDetachedFromActivity()
 
     override fun onMethodCall(call: MethodCall, result: MethodChannel.Result) {
+        if (call.method == "currentApplicationId") {
+            result.success(applicationId)
+            return
+        }
         if (call.method != "launch" && call.method != "sendService") {
             result.notImplemented()
             return
